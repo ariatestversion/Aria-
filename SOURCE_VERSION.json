@@ -10,12 +10,14 @@
   "reference": "Alpha V0.6 : 67aa241, prévisualisation 6b05c4864a41ea883858ac80 (conservée)",
   "productionLocked": "6aff204b188f1862668a1bab (Sprint 02, d86e813) — vérifié le 25/11 : locked true",
   "verification": "Déploiement ready, published_at null, expires_at null, aucun secret détecté. version.json construit = 4820692, name = Sonique. Unitaires 55/55 ; e2e 368/368 (Nuit & cuivre) et 346/346 (DA A), micro simulé ; compare-candidate.sh conforme ; données bd38ae5 relues. Aucun test sur appareil physique.",
-  "status": "Candidate de diffusion livrée (mission du 30/11), à valider de façon ciblée par les QA (QA-V2-DIFF-01) et le Product Design. Nom « Sonique » provisoire, centralisé. Aucune fusion, aucune publication.",
+  "status": "Sonique V2 : candidate de diffusion 4820692 gelée comme référence interne (procès-verbal de clôture définitive du dernier lot de finition, Head of Product, 30/11/2026). bd38ae5 conservée dans l’historique des versions validées. Aucune fusion, aucune publication, aucune soumission à Apple sans autorisation spécifique.",
   "netlifyPreviewPapier": "https://6b0cf4ac4619eb17c228d26b--ariafirstversion.netlify.app/?accueil=papier",
   "netlifyPreviewDAA": "https://6b0cf4ac4619eb17c228d26b--ariafirstversion.netlify.app/?theme=blanc",
   "references": {
     "MVP": "v0.4.0-alpha → e3950e6 (application 91441b1)",
-    "V1": "67aa241 (Alpha V0.6, Sprint 06) — tag proposé v1.0.0-alpha",
-    "V2technique": "b419339 (candidate n° 4) — tag proposé v2.0.0-tech"
+    "V1": "67aa241 (Alpha V0.6, Sprint 06) — tag à nommer (v0.6.0-alpha ou v1.0.0-alpha)",
+    "V2technique": "b419339 (candidate n° 4)",
+    "V2finitionEsthetique": "bd38ae5 (réception définitive interne du 28/11, conservée)",
+    "V2referenceInterne": "4820692 (candidate de diffusion, gelée le 30/11) — tag proposé v2.0.0"
   }
 }

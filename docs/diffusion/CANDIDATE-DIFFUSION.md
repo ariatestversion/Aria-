@@ -1,5 +1,7 @@
 # Sonique V2 — Candidate de diffusion (dernier lot de finition)
 
+> **Clos le 30/11/2026** (procès-verbal du Head of Product) : périmètre A1 ratifié, C-DIFF-1 et C-DIFF-2 validés, formulations maintenues. **`4820692` est la référence interne gelée de Sonique V2.** Observations facultatives reportées aux phases d’identité commerciale et éditoriale.
+
 30 novembre 2026 · Ingénierie (Claude Code) · Mission du Head of Product du 30/11 · Base : `bd38ae5` (référence définitive interne), via la branche de préparation `claude/sonique-v2-diffusion-prep`.
 
 - **Commit applicatif : `4820692`** (branche `claude/sonique-v2-diffusion`).

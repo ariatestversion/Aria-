@@ -1,6 +1,8 @@
 # Changelog — ARIA
 
-## [Sonique V2] — Candidate de diffusion (prévisualisation, 2026-11-30)
+## [Sonique V2] — Candidate de diffusion (prévisualisation, 2026-11-30) — référence interne gelée
+
+**Procès-verbal du Head of Product (30/11)** : dernier lot de finition web définitivement clos ; `4820692` gelée comme référence interne de Sonique V2 ; `bd38ae5` conservée dans l’historique.
 
 Branche `claude/sonique-v2-diffusion`, base `bd38ae5`. Mission du Head of Product du 30/11.
 - **C-DIFF-1** : plus aucune mention « Aria » visible. Le nom vient de `BRAND_NAME` (« Sonique », provisoire) pour l’écran de chargement, le démarrage échoué, `/version.json`, l’écran de connexion et ses conditions.

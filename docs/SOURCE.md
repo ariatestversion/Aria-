@@ -24,7 +24,9 @@ Base du Sprint 04 : commit GitHub `23ea182` sur `main`. Il contient la source Cu
 
 `npm run build` génère `public/version.json` (commit, branche, date) : c’est la preuve de correspondance entre le commit GitHub et le déploiement Netlify. `SOURCE_VERSION.json` enregistre le dernier couple commit / déploiement de prévisualisation.
 
-## Sonique V2 — candidate de diffusion (30/11/2026)
+## Sonique V2 — candidate de diffusion (30/11/2026) — référence interne gelée
+
+- **Procès-verbal du Head of Product (30/11)** : périmètre A1 et les dix fichiers ratifiés, C-DIFF-1 et C-DIFF-2 validés, formulations existantes maintenues, dernier lot de finition web définitivement clos sous réserve documentaire. **`4820692` est gelée comme nouvelle référence interne de Sonique V2.** `bd38ae5` reste dans l’historique des versions validées. Tag proposé : `v2.0.0` sur `4820692` (à créer dans GitHub).
 
 - Branche `claude/sonique-v2-diffusion` (base `bd38ae5`), commit applicatif `4820692`.
 - Prévisualisation non publiée : https://6b0cf4ac4619eb17c228d26b--ariafirstversion.netlify.app (déploiement `6b0cf4ac4619eb17c228d26b` ; `/version.json` = `4820692`, nom « Sonique »).
