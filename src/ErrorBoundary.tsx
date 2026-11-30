@@ -12,7 +12,7 @@ export class ErrorBoundary extends Component<Props, State> {
   }
 
   componentDidCatch(error: Error, info: ErrorInfo) {
-    console.error('Aria crashed', error, info.componentStack)
+    console.error(`${BRAND_NAME} crashed`, error, info.componentStack)
   }
 
   render() {
@@ -21,7 +21,7 @@ export class ErrorBoundary extends Component<Props, State> {
       <section style={{ padding: '2.5rem 1.25rem', maxWidth: 420, margin: '0 auto' }}>
         <p style={{ letterSpacing: '0.28em', textTransform: 'uppercase', fontSize: 12 }}>{BRAND_NAME}</p>
         <h1 style={{ fontSize: '1.4rem' }}>Un souci a bloqué l’écran</h1>
-        <p>Recharge la page. Si ça revient, ouvre le lien avec le slash final : /app/</p>
+        <p>Recharge la page.</p>
         <button type="button" onClick={() => window.location.reload()}>
           Recharger
         </button>

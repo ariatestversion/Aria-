@@ -46,6 +46,7 @@ import {
   seedDemoPieces,
   setSessionEmail,
 } from './store'
+import { comparisonTempoLabel } from './labels'
 import { instrumentPhoto } from './photos'
 import { Badge, fmt, MetronomePanel, PieceThumb, RecordPanel, ResourceList, Section, SourceTag, StepTimer, TakePlayer } from './ui'
 import { BRAND_NAME, BRAND_SLOGAN } from './brand'
@@ -2238,7 +2239,7 @@ export function AriaApp() {
               block = (
                 <Section title="Comparer les prises">
                   <div className="ds-stack" data-testid="takes-compare">
-                    <p className="ds-hint">Prises comparables · même séance, même passage, même tempo. La durée est indiquée à titre d’information.</p>
+                    <p className="ds-hint">Prises comparables · même séance, même passage, {comparisonTempoLabel(group[0])}. La durée est indiquée à titre d’information.</p>
                     {group.length > 2 ? (
                       <div className="ds-compare-pick">
                         <label className="ds-label" htmlFor="cmp-a">

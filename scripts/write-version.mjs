@@ -55,7 +55,7 @@ if (!sha) {
 }
 
 const payload = {
-  name: 'ARIA',
+  name: /BRAND_NAME\s*=\s*'([^']+)'/.exec(readFileSync(join(root, 'src/v0/brand.ts'), 'utf8'))?.[1] || 'Sonique',
   slogan: 'Just Play Something.',
   commit: sha,
   short: sha.slice(0, 7),

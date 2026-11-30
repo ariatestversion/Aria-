@@ -1,4 +1,5 @@
 import type { ScrollKeyframe } from './audioFeatures'
+import { BRAND_NAME } from '../v0/brand'
 
 export type Locale = 'fr'
 
@@ -116,7 +117,7 @@ const FR = {
   myAccount: 'Mon compte',
   accountEyebrow: 'Compte',
   accountTitle: 'Ton profil',
-  accountLead: 'Gère ton espace Aria.',
+  accountLead: `Gère ton espace ${BRAND_NAME}.`,
   accountPersonal: 'Informations',
   accountSecurity: 'Sécurité',
   accountPasswordLabel: 'Connexion',
@@ -139,10 +140,10 @@ const FR = {
   phoneMissing: 'Non renseigné',
   nameMissing: '—',
   backToPiece: 'Retour au choix du morceau',
-  backHome: 'Retour à l’accueil Aria',
+  backHome: `Retour à l’accueil ${BRAND_NAME}`,
   footerWithScore:
-    'Aria écoute ce que tu joues, le compare à ta partition, et te fait progresser sans te juger.',
-  footerNoScore: 'Aria écoute ce que tu joues. Et te répond franchement.',
+    `${BRAND_NAME} écoute ce que tu joues, le compare à ta partition, et te fait progresser sans te juger.`,
+  footerNoScore: `${BRAND_NAME} écoute ce que tu joues. Et te répond franchement.`,
   supportLabel: 'Support :',
   supportEmail: 'contact@sonique.co',
 
@@ -166,7 +167,7 @@ const FR = {
   instrumentLead: 'Un choix. Tu n’es pas coincé.',
 
   // Auth (écran type Cursor : icônes + e-mail)
-  welcomeToSonique: 'Bienvenue sur Aria',
+  welcomeToSonique: `Bienvenue sur ${BRAND_NAME}`,
   authGateLead: 'Joue tes morceaux sans difficultés.',
   continueWithEmail: 'Continuer avec l’e-mail',
   emailLabel: 'E-mail',
@@ -178,7 +179,7 @@ const FR = {
   authTerms: 'Conditions d’utilisation',
   authPrivacy: 'Politique de confidentialité',
   authTermsBody:
-    'Aria t’aide à travailler tes morceaux. Pour jouer, tu te connectes d’abord. Mon compte, en haut, garde tes partitions et tes prises.',
+    `${BRAND_NAME} t’aide à travailler tes morceaux. Pour jouer, tu te connectes d’abord. Mon compte, en haut, garde tes partitions et tes prises.`,
   authPrivacyBody:
     'Prénom, nom, e-mail et prises restent liés à ton compte. Rien n’est partagé à des réseaux sociaux.',
   authRecent: 'Récent',
@@ -203,7 +204,7 @@ const FR = {
   loginEmailContinue: 'Continuer',
   checkEmailTitle: 'Vérifie ta boîte mail',
   checkEmailLead:
-    'Ouvre le mail Aria, clique le lien, puis reviens te connecter avec le mot de passe que tu viens de choisir.',
+    `Ouvre le mail ${BRAND_NAME}, clique le lien, puis reviens te connecter avec le mot de passe que tu viens de choisir.`,
   checkEmailConfirm:
     'Compte créé. Mail envoyé à {email}. Confirme le lien, puis entre le même mot de passe qu’à l’inscription.',
   afterEmailConfirm: 'après avoir confirmé le mail',
@@ -226,7 +227,7 @@ const FR = {
   back: 'Retour',
   continue: 'Continuer',
   signupEyebrow: 'Première fois',
-  createSpace: 'Crée ton espace Aria',
+  createSpace: `Crée ton espace ${BRAND_NAME}`,
   firstName: 'Prénom',
   lastName: 'Nom',
   phoneOptional: 'Téléphone',
@@ -255,7 +256,7 @@ const FR = {
   pianoLevelEyebrow: 'Ton niveau',
   pianoLevelTitle: 'Où en es-tu au piano ?',
   pianoLevelLead:
-    'Aria ne te parle pas comme à un concertiste si tu débutes. Moyen et confirmé, c’est le même chemin : les deux mains.',
+    `${BRAND_NAME} ne te parle pas comme à un concertiste si tu débutes. Moyen et confirmé, c’est le même chemin : les deux mains.`,
   pianoLevelBeginner: 'Débutant',
   pianoLevelBeginnerHint: 'Une main.',
   pianoLevelPlaying: 'Moyen / Confirmé',
@@ -287,7 +288,7 @@ const FR = {
   // Guitare / basse
   stringsTitle: 'Accordé, et un son qui tient',
   stringsLead:
-    'Aria n’est pas prof de guitare ni de basse. Deux choses seulement : tu es accordé, et ta prise est assez nette pour te réécouter. Ensuite tu t’écoutes. Pas de doigtés.',
+    `${BRAND_NAME} n’est pas prof de guitare ni de basse. Deux choses seulement : tu es accordé, et ta prise est assez nette pour te réécouter. Ensuite tu t’écoutes. Pas de doigtés.`,
   stringsHear: 'Est-ce qu’on t’entend',
   stringsTune: 'Accordeur',
   stringsHeard: 'Je t’entends.',
@@ -299,7 +300,7 @@ const FR = {
   stringsSharp: 'trop haut',
   stringsFlat: 'trop bas',
   stringsYou: 'Toi',
-  stringsAsk: 'Écris à Aria…',
+  stringsAsk: `Écris à ${BRAND_NAME}…`,
   stringsSend: 'Envoyer',
   stringsRecord: 'Enregistrer une courte prise',
   stringsStop: 'Arrêter',
@@ -309,12 +310,12 @@ const FR = {
   // How it works
   withScore: 'Avec partition',
   howTitle: 'Comment ça marche',
-  howLead: 'Partition à l’écran. Aria t’accompagne. Tu corriges sans te juger.',
+  howLead: `Partition à l’écran. ${BRAND_NAME} t’accompagne. Tu corriges sans te juger.`,
   howStep1Title: 'Choisis le passage travaillé',
   howStep1Body: 'On ne traite pas toute la partition d’un coup.',
   howStep2Title: 'Entraîne-toi avec ta partition',
   howStep2Body: 'La partition suit ton jeu. Prends ton instrument. Rien n’est enregistré.',
-  howStep3Title: 'Aria chuchote en live',
+  howStep3Title: `${BRAND_NAME} chuchote en live`,
   howStep3Body: 'Tempo, rythme… elle te le dit pendant que tu joues.',
   howStep4Title: 'Enregistre une trace',
   howStep4Body: 'Quand tu es prêt·e, enregistre. Partition syncée sur ta prise.',
@@ -332,14 +333,14 @@ const FR = {
   howBeginner3Body:
     'D’abord la main droite, puis la gauche, sur les mêmes mesures. Ensemble seulement après.',
   howBeginner4Title: 'Une courte prise',
-  howBeginner4Body: 'Quelques mesures, micro près. Aria se tait si elle n’entend pas.',
+  howBeginner4Body: `Quelques mesures, micro près. ${BRAND_NAME} se tait si elle n’entend pas.`,
   howBeginner5Title: 'Une mission',
   howBeginner5Body: 'Un seul exercice pour la prochaine fois. Pas dix conseils.',
 
   // No partition (legacy copy keys kept for type parity)
   noScoreEyebrow: 'Sans partition',
-  noScoreTitle: 'Aide Aria à t’écouter',
-  noScoreLead: 'Arrangement ou original ? Aria répond plus juste.',
+  noScoreTitle: `Aide ${BRAND_NAME} à t’écouter`,
+  noScoreLead: `Arrangement ou original ? ${BRAND_NAME} répond plus juste.`,
   originalVersion: 'Version originale',
   originalHint: 'Je vise la version connue / standard.',
   arrangement: 'Arrangement',
@@ -356,7 +357,7 @@ const FR = {
   fileLabel: 'Fichier',
   previewLabel: 'Aperçu de ta partition',
   noScoreContinue: 'Sans partition',
-  noScoreContinueHint: 'Tu joues à l’oreille. Aria t’écoute quand même.',
+  noScoreContinueHint: `Tu joues à l’oreille. ${BRAND_NAME} t’écoute quand même.`,
   noScoreStageTitle: 'À l’oreille',
   noScoreStageBody: 'Pas de page à suivre. Tu joues. Ensuite tu t’enregistres.',
   noScoreVisualHint: 'Le pupitre est vide. C’est volontaire.',
@@ -368,18 +369,18 @@ const FR = {
   yourTurn: 'Salle d’entraînement',
   refPlaying: 'Repère court. Juste pour te placer. Ce n’est pas ta prise.',
   yourTurnLead:
-    'Partition à l’écran. Aria chuchote. Rien n’est enregistré. Prêt·e ? Passe à la performance.',
+    `Partition à l’écran. ${BRAND_NAME} chuchote. Rien n’est enregistré. Prêt·e ? Passe à la performance.`,
   yourTurnLeadNoScore:
-    'Joue à l’oreille. Aria chuchote. Rien n’est enregistré. Prêt·e ? Passe à la performance.',
+    `Joue à l’oreille. ${BRAND_NAME} chuchote. Rien n’est enregistré. Prêt·e ? Passe à la performance.`,
   practiceNote:
     'Ta partition suit ton jeu : silence = pause, tu joues = elle descend.',
   practiceNoteNoScore: '',
-  scrollHintListen: 'À l’oreille. Aria écoute pendant que tu joues.',
+  scrollHintListen: `À l’oreille. ${BRAND_NAME} écoute pendant que tu joues.`,
   refOn: 'Repère en cours',
   cutRef: 'Arrêter le repère',
   restartRef: 'Écouter 12s de repère',
   cutWhispers: 'Couper les chuchotements',
-  reviveAria: 'Réactiver Aria',
+  reviveAria: `Réactiver ${BRAND_NAME}`,
   readyRecord: 'Je suis prêt·e. Passer à la performance.',
   accessReturning: 'Content de te revoir',
   accessReturningLead: 'Connecte-toi ou crée un espace. Ensuite, on choisit un morceau.',
@@ -391,7 +392,7 @@ const FR = {
   // Performance
   stepPlay: 'Étape 2 · Jouer',
   performance: 'Ta performance',
-  perfLead: 'C’est ta prise. Musique et partition avancent avec toi. Aria juge cette performance.',
+  perfLead: `C’est ta prise. Musique et partition avancent avec toi. ${BRAND_NAME} juge cette performance.`,
   perfLeadMic:
     'Avant la prise : joue deux notes. Je cherche le corps du son — pas un réglage.',
   perfLeadEar:
@@ -405,7 +406,7 @@ const FR = {
   earCheckDenied: 'Le micro est coupé. Autorise-le, puis rejoue une note — que je sente le toucher.',
   finishPerf: 'Terminer et recevoir mon retour',
   listening: 'En écoute. Vas-y tranquillement.',
-  demoNote: 'Musique et partition calées sur le tempo. C’est la prise qu’Aria écoute.',
+  demoNote: `Musique et partition calées sur le tempo. C’est la prise que ${BRAND_NAME} écoute.`,
   continueWithoutMic: 'Continuer sans que je t’entende',
   micHint: 'Joue. Si le navigateur demande le micro, accepte. Tu pourras arrêter quand tu veux.',
   perfReadyEyebrow: 'Prêt·e ?',
@@ -413,10 +414,10 @@ const FR = {
   takeOf: 'Essai',
 
   // Analyzing / report
-  ariaListening: 'Aria écoute…',
+  ariaListening: `${BRAND_NAME} écoute…`,
   oneMoment: 'Un instant.',
   seeFeedback: 'Voir mon retour',
-  reportEyebrow: 'Retour Aria',
+  reportEyebrow: `Retour ${BRAND_NAME}`,
   takesLeft: 'Essais restants',
   weaknesses: 'Ce qui coince',
   improvements: 'Exercices concrets',
@@ -430,10 +431,10 @@ const FR = {
   // History
   historyEyebrow: 'Mon compte · Sessions',
   historyTitle: 'Tes sessions',
-  historyLead: 'Relis les retours d’Aria et réécoute tes prises, morceau par morceau.',
+  historyLead: `Relis les retours de ${BRAND_NAME} et réécoute tes prises, morceau par morceau.`,
   historyCount: '{n} prise(s) enregistrée(s)',
   historyEmptyHint:
-    'Quand tu termines une performance, Aria range ici le retour et l’audio. Reviens quand tu veux relire ce qu’il faut travailler.',
+    `Quand tu termines une performance, ${BRAND_NAME} range ici le retour et l’audio. Reviens quand tu veux relire ce qu’il faut travailler.`,
   historyStart: 'Choisir un morceau',
   historyListen: 'Ta prise',
   historyNoAudio: 'Pas d’audio sur cet appareil — le fichier reste là où tu as enregistré.',
@@ -463,7 +464,7 @@ export const EN: { [K in keyof typeof FR]: string } = {
   myAccount: 'My account',
   accountEyebrow: 'Account',
   accountTitle: 'Your profile',
-  accountLead: 'Manage your Aria space.',
+  accountLead: `Manage your ${BRAND_NAME} space.`,
   accountPersonal: 'Personal info',
   accountSecurity: 'Security',
   accountPasswordLabel: 'Sign-in',
@@ -486,10 +487,10 @@ export const EN: { [K in keyof typeof FR]: string } = {
   phoneMissing: 'Not set',
   nameMissing: '—',
   backToPiece: 'Back to piece selection',
-  backHome: 'Back to Aria home',
+  backHome: `Back to ${BRAND_NAME} home`,
   footerWithScore:
-    'Aria listens to what you play, matches it to your score, and helps you improve without judging.',
-  footerNoScore: 'Aria listens to what you play. And answers honestly.',
+    `${BRAND_NAME} listens to what you play, matches it to your score, and helps you improve without judging.`,
+  footerNoScore: `${BRAND_NAME} listens to what you play. And answers honestly.`,
   supportLabel: 'Support:',
   supportEmail: 'contact@sonique.co',
 
@@ -511,7 +512,7 @@ export const EN: { [K in keyof typeof FR]: string } = {
   instrumentTitle: 'Which instrument do you play?',
   instrumentLead: 'One choice. You are not stuck.',
 
-  welcomeToSonique: 'Welcome to Aria',
+  welcomeToSonique: `Welcome to ${BRAND_NAME}`,
   authGateLead: 'Already have an account? Email and password.',
   continueWithEmail: 'Continue with email',
   emailLabel: 'Email',
@@ -523,7 +524,7 @@ export const EN: { [K in keyof typeof FR]: string } = {
   authTerms: 'Terms of use',
   authPrivacy: 'Privacy policy',
   authTermsBody:
-    'Aria helps you practice your pieces. To play, you sign in first. My account, at the top, keeps your scores and takes.',
+    `${BRAND_NAME} helps you practice your pieces. To play, you sign in first. My account, at the top, keeps your scores and takes.`,
   authPrivacyBody:
     'First name, last name, email and takes stay tied to your account. Nothing is shared with social networks.',
   authRecent: 'Recent',
@@ -564,14 +565,14 @@ export const EN: { [K in keyof typeof FR]: string } = {
   authBusy: 'One moment…',
   checkEmailTitle: 'Check your inbox',
   checkEmailLead:
-    'Open the Aria email, click the link, then come back and sign in with the password you just chose.',
+    `Open the ${BRAND_NAME} email, click the link, then come back and sign in with the password you just chose.`,
   checkEmailConfirm:
     'Account created. Email sent to {email}. Confirm the link, then enter the same password as signup.',
   afterEmailConfirm: 'after confirming the email',
   back: 'Back',
   continue: 'Continue',
   signupEyebrow: 'First time',
-  createSpace: 'Create your Aria space',
+  createSpace: `Create your ${BRAND_NAME} space`,
   firstName: 'First name',
   lastName: 'Last name',
   phoneOptional: 'Phone',
@@ -597,7 +598,7 @@ export const EN: { [K in keyof typeof FR]: string } = {
   pianoLevelEyebrow: 'Your level',
   pianoLevelTitle: 'Where are you at the piano?',
   pianoLevelLead:
-    'Aria does not talk to a beginner like a concert pianist. Intermediate and confirmed share the same path: both hands.',
+    `${BRAND_NAME} does not talk to a beginner like a concert pianist. Intermediate and confirmed share the same path: both hands.`,
   pianoLevelBeginner: 'Beginner',
   pianoLevelBeginnerHint: 'One hand.',
   pianoLevelPlaying: 'Intermediate / Confirmed',
@@ -628,7 +629,7 @@ export const EN: { [K in keyof typeof FR]: string } = {
 
   stringsTitle: 'In tune, and a take that holds',
   stringsLead:
-    'Aria is not a guitar or bass teacher. Two things only: you are in tune, and the take is clear enough to listen back. Then you listen. No fingerings.',
+    `${BRAND_NAME} is not a guitar or bass teacher. Two things only: you are in tune, and the take is clear enough to listen back. Then you listen. No fingerings.`,
   stringsHear: 'Can we hear you',
   stringsTune: 'Tuner',
   stringsHeard: 'I can hear you.',
@@ -640,7 +641,7 @@ export const EN: { [K in keyof typeof FR]: string } = {
   stringsSharp: 'sharp',
   stringsFlat: 'flat',
   stringsYou: 'You',
-  stringsAsk: 'Write to Aria…',
+  stringsAsk: `Write to ${BRAND_NAME}…`,
   stringsSend: 'Send',
   stringsRecord: 'Record a short take',
   stringsStop: 'Stop',
@@ -649,12 +650,12 @@ export const EN: { [K in keyof typeof FR]: string } = {
 
   withScore: 'With score',
   howTitle: 'How it works',
-  howLead: 'Score on screen. Aria with you. You correct without judging yourself.',
+  howLead: `Score on screen. ${BRAND_NAME} with you. You correct without judging yourself.`,
   howStep1Title: 'Pick the passage you’re working on',
   howStep1Body: 'We don’t tackle the whole score at once.',
   howStep2Title: 'Practice with your score',
   howStep2Body: 'Your score follows your playing. Pick up your instrument. Nothing is recorded.',
-  howStep3Title: 'Aria whispers live',
+  howStep3Title: `${BRAND_NAME} whispers live`,
   howStep3Body: 'Tempo, rhythm… she flags it while you play.',
   howStep4Title: 'Record a take',
   howStep4Body: 'When you’re ready, record. Score synced to your take.',
@@ -672,13 +673,13 @@ export const EN: { [K in keyof typeof FR]: string } = {
   howBeginner3Body:
     'Right hand first, then left, on the same bars. Together only after that.',
   howBeginner4Title: 'A short take',
-  howBeginner4Body: 'A few bars, mic close. Aria stays quiet if she cannot hear.',
+  howBeginner4Body: `A few bars, mic close. ${BRAND_NAME} stays quiet if she cannot hear.`,
   howBeginner5Title: 'One job',
   howBeginner5Body: 'One drill for next time. Not ten tips.',
 
   noScoreEyebrow: 'No score',
-  noScoreTitle: 'Help Aria listen',
-  noScoreLead: 'Arrangement or original? Aria answers more accurately.',
+  noScoreTitle: `Help ${BRAND_NAME} listen`,
+  noScoreLead: `Arrangement or original? ${BRAND_NAME} answers more accurately.`,
   originalVersion: 'Original version',
   originalHint: 'I’m aiming for the standard / known version.',
   arrangement: 'Arrangement',
@@ -694,7 +695,7 @@ export const EN: { [K in keyof typeof FR]: string } = {
   fileLabel: 'File',
   previewLabel: 'Score preview',
   noScoreContinue: 'No score',
-  noScoreContinueHint: 'You play by ear. Aria still listens.',
+  noScoreContinueHint: `You play by ear. ${BRAND_NAME} still listens.`,
   noScoreStageTitle: 'By ear',
   noScoreStageBody: 'No page to follow. You play. Then you record.',
   noScoreVisualHint: 'The stand is empty. That’s the point.',
@@ -705,18 +706,18 @@ export const EN: { [K in keyof typeof FR]: string } = {
   yourTurn: 'Practice room',
   refPlaying: 'Short cue. Just to get oriented. This is not your take.',
   yourTurnLead:
-    'Score on screen. Aria whispers. Nothing is recorded. Ready? Go to performance.',
+    `Score on screen. ${BRAND_NAME} whispers. Nothing is recorded. Ready? Go to performance.`,
   yourTurnLeadNoScore:
-    'Play by ear. Aria whispers. Nothing is recorded. Ready? Go to performance.',
+    `Play by ear. ${BRAND_NAME} whispers. Nothing is recorded. Ready? Go to performance.`,
   practiceNote:
     'Your score follows your playing: silence = pause, you play = it moves down.',
   practiceNoteNoScore: '',
-  scrollHintListen: 'By ear. Aria listens while you play.',
+  scrollHintListen: `By ear. ${BRAND_NAME} listens while you play.`,
   refOn: 'Cue playing',
   cutRef: 'Stop cue',
   restartRef: 'Hear a 12s cue',
   cutWhispers: 'Mute whispers',
-  reviveAria: 'Bring Aria back',
+  reviveAria: `Bring ${BRAND_NAME} back`,
   readyRecord: "I'm ready. Go to performance.",
   accessReturning: 'Good to see you again',
   accessReturningLead: 'Log in or create a space. Then we pick a piece.',
@@ -727,7 +728,7 @@ export const EN: { [K in keyof typeof FR]: string } = {
 
   stepPlay: 'Step 2 · Play',
   performance: 'Your performance',
-  perfLead: 'This is your take. Music and score move with you. Aria reviews this performance.',
+  perfLead: `This is your take. Music and score move with you. ${BRAND_NAME} reviews this performance.`,
   perfLeadMic:
     'Before the take: play two notes. I want the body of the sound — not a setting.',
   perfLeadEar: 'By ear. Play two notes first: timbre, not volume.',
@@ -740,17 +741,17 @@ export const EN: { [K in keyof typeof FR]: string } = {
   earCheckDenied: 'The mic is off. Allow it, then play a note — I want to feel the touch.',
   finishPerf: 'Finish and get my feedback',
   listening: 'Listening. Take your time.',
-  demoNote: 'Music and score locked to tempo. This is the take Aria hears.',
+  demoNote: `Music and score locked to tempo. This is the take ${BRAND_NAME} hears.`,
   continueWithoutMic: 'Continue without me hearing you',
   micHint: 'Play. If the browser asks for the mic, allow it. You can stop anytime.',
   perfReadyEyebrow: 'Ready?',
   perfScoreLabel: 'Your score',
   takeOf: 'Take',
 
-  ariaListening: 'Aria is listening…',
+  ariaListening: `${BRAND_NAME} is listening…`,
   oneMoment: 'Just a moment.',
   seeFeedback: 'See my feedback',
-  reportEyebrow: 'Aria feedback',
+  reportEyebrow: `${BRAND_NAME} feedback`,
   takesLeft: 'Takes left',
   weaknesses: 'What is off',
   improvements: 'Concrete drills',
@@ -763,10 +764,10 @@ export const EN: { [K in keyof typeof FR]: string } = {
 
   historyEyebrow: 'My account · Sessions',
   historyTitle: 'Your sessions',
-  historyLead: 'Reread Aria’s notes and replay your takes, piece by piece.',
+  historyLead: `Reread ${BRAND_NAME}’s notes and replay your takes, piece by piece.`,
   historyCount: '{n} saved take(s)',
   historyEmptyHint:
-    'When you finish a performance, Aria stores the notes and audio here. Come back whenever you want to reread what to work on.',
+    `When you finish a performance, ${BRAND_NAME} stores the notes and audio here. Come back whenever you want to reread what to work on.`,
   historyStart: 'Choose a piece',
   historyListen: 'Your take',
   historyNoAudio: 'No audio on this device — the file stays where you recorded.',

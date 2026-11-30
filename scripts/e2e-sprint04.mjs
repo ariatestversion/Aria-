@@ -1324,6 +1324,9 @@ async function main() {
     check(`S09 · S09-QA-02 (${goal}) : le bilan propose la comparaison A/B des deux prises sans métronome`, (await p11.getByTestId('compare').locator('.ds-take').count()) === 2)
     const review11 = await p11.locator('main, .v0-main').first().innerText()
     check(`S09 · S09-QA-02 (${goal}) : plus de « Le tempo n’est pas connu »`, !/Le tempo n’est pas connu/.test(review11))
+    const hint11 = await p11.getByTestId('takes-compare').locator('.ds-hint').first().innerText().catch(() => '')
+    if (goal === 'Mémoire') check('C-DIFF-2 : deux prises en tempo libre, la phrase ne dit plus « même tempo »', !/même tempo/.test(hint11) && /tempo libre/.test(hint11), hint11)
+    else check('C-DIFF-2 : deux prises sans métronome à 60 BPM de référence, phrase exacte', /même tempo de référence \(60 BPM, sans métronome\)/.test(hint11), hint11)
     if (goal === 'Rythme') check('S09 · S09-QA-02 : la prise au métronome est écoutée à part (origine du tempo différente)', /Une seule des deux prises a été faite avec le métronome/.test(review11), review11.match(/Autres prises[^\n]*/)?.[0] || '')
     check(`S09 · S09-QA-02 (${goal}) : aucune erreur JavaScript`, p11errors.length === 0, p11errors.join(' | '))
     await b11.close()
@@ -1455,6 +1458,43 @@ async function main() {
     const bgA = await p14.evaluate(() => getComputedStyle(document.querySelector('.v0-welcome-bg')).backgroundImage)
     check('V2 · DA A (?theme=blanc) : Bienvenue sans photographie, inchangée', !/bienvenue-cuivres/.test(bgA))
     await b14.close()
+  }
+
+  // C-DIFF-1 (contre-recette QA-V2-DIFF-01) — l’ancien nom n’apparaît plus : écran de chargement, démarrage échoué,
+  // écran de connexion et ses conditions, /version.json.
+  {
+    const b15 = await chromiumBase.launch()
+    const c15 = await b15.newContext({ viewport: VIEWPORT, locale: 'fr-FR' })
+    const p15 = await c15.newPage()
+    const html = await (await p15.request.get(BASE)).text()
+    check('C-DIFF-1 : écran de chargement et message de démarrage échoué sans « Aria »', !/\bAria\b|\bARIA\b/.test(html) && (html.match(new RegExp(`>${BRAND}</p>`, 'g')) || []).length === 2)
+    check('Écran de chargement Nuit & cuivre : fond marine #101D35, couleur de thème marine, logotype en Fraunces', /<meta name="theme-color" content="#101d35"/.test(html) && /background:\s*#101d35/.test(html) && /font-family:\s*Fraunces/.test(html))
+    // L’écran de chargement est remplacé au démarrage : il est affiché ici sans exécuter l’application.
+    const bootPage = await c15.newPage()
+    await bootPage.route(/\.js(\?|$)/, (r) => r.abort())
+    await bootPage.goto(BASE)
+    const boot = await bootPage.evaluate(() => {
+      const el = document.querySelector('#boot .brand')
+      return el ? { text: el.textContent, bg: getComputedStyle(document.getElementById('boot')).backgroundColor, font: getComputedStyle(el).fontFamily, weight: getComputedStyle(el).fontWeight } : null
+    })
+    check('Écran de chargement affiché : « Sonique » sur marine, Fraunces 650', !!boot && boot.text === BRAND && boot.bg === 'rgb(16, 29, 53)' && /Fraunces/.test(boot.font) && boot.weight === '650', JSON.stringify(boot))
+    await bootPage.close()
+    const v15 = await (await p15.request.get(new URL('version.json', BASE).href)).json()
+    check('C-DIFF-1 : /version.json porte le nom de marque', v15.name === BRAND, v15.name)
+    await p15.goto(`${BASE}?reset`)
+    await p15.getByRole('button', { name: 'Commencer' }).waitFor()
+    await p15.waitForTimeout(600)
+    const after = await p15.evaluate(() => [document.documentElement, document.body, document.getElementById('root')].map((e) => getComputedStyle(e).backgroundColor))
+    check('Après le chargement, fonds de page inchangés (blanc doux, comme bd38ae5)', DEFAULT_THEME !== 'nuit' || after.every((c) => c === 'rgb(247, 248, 250)'), after.join(' / '))
+    await p15.getByRole('button', { name: 'Se connecter' }).click()
+    await p15.waitForTimeout(500)
+    for (const link of ['Conditions d’utilisation', 'Politique de confidentialité']) {
+      const l = p15.getByRole('button', { name: link })
+      if (await l.count()) await l.first().click().catch(() => undefined)
+    }
+    const auth = await p15.evaluate(() => document.body.innerText)
+    check('C-DIFF-1 : écran de connexion et conditions sans « Aria », avec le nom de marque', !/\bAria\b|\bARIA\b/.test(auth) && auth.includes(`Bienvenue sur ${BRAND}`), auth.match(/[^\n]*Aria[^\n]*/)?.[0] || '')
+    await b15.close()
   }
 
   const failed = results.filter((r) => !r.ok)

@@ -13,20 +13,28 @@
       href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500..700&family=Manrope:wght@200..800&display=swap"
       rel="stylesheet"
     />
-    <meta name="theme-color" content="#f5f0e6" />
+    <!-- Écran de chargement aux couleurs Nuit & cuivre. Les jetons (src/design/tokens.css) ne sont pas encore chargés
+         à ce stade : valeurs recopiées de --welcome-top, --welcome-ink, --welcome-ink-soft et --brand-copper. -->
+    <meta name="theme-color" content="#101d35" />
     <style>
       html,
       body,
       #root {
         margin: 0;
         min-height: 100%;
-        background: #f5f0e6;
-        color: #3c2a21;
+        background: #101d35;
+        color: #ffffff;
         font-family: Manrope, system-ui, sans-serif;
       }
+      /* Fond propre à l’écran de chargement : la feuille de style de l’application, chargée avant le script,
+         redéfinit le fond de body ; l’écran de chargement reste marine quoi qu’il arrive. */
       #boot {
+        position: fixed;
+        inset: 0;
+        z-index: 1;
+        background: #101d35;
+        color: #ffffff;
         display: flex;
-        min-height: 100vh;
         align-items: center;
         justify-content: center;
         padding: 2rem;
@@ -34,11 +42,24 @@
       }
       #boot p {
         margin: 0.35rem 0;
+        color: #e4e9f1;
       }
       #boot .brand {
-        letter-spacing: 0.28em;
-        font-size: 0.75rem;
-        text-transform: uppercase;
+        margin-bottom: 0.9rem;
+        font-family: Fraunces, Georgia, 'Times New Roman', serif;
+        font-size: 2.4rem;
+        font-weight: 650;
+        line-height: 1.1;
+        color: #ffffff;
+      }
+      #boot .brand::after {
+        content: '';
+        display: block;
+        width: 48px;
+        height: 3px;
+        margin: 0.75rem auto 0;
+        border-radius: 2px;
+        background: #d9662b;
       }
     </style>
   </head>
@@ -46,7 +67,7 @@
     <div id="root">
       <div id="boot">
         <div>
-          <p class="brand">Aria</p>
+          <p class="brand">%BRAND_NAME%</p>
           <p>Chargement de l’app…</p>
         </div>
       </div>
@@ -58,7 +79,7 @@
           var boot = document.getElementById('boot')
           if (!boot) return
           boot.innerHTML =
-            '<div><p class="brand">Aria</p><p>L’app n’a pas démarré.</p><p>Recharge la page.</p></div>'
+            '<div><p class="brand">%BRAND_NAME%</p><p>L’app n’a pas démarré.</p><p>Recharge la page.</p></div>'
         }, 8000)
       })
     </script>
