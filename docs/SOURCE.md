@@ -24,6 +24,13 @@ Base du Sprint 04 : commit GitHub `23ea182` sur `main`. Il contient la source Cu
 
 `npm run build` génère `public/version.json` (commit, branche, date) : c’est la preuve de correspondance entre le commit GitHub et le déploiement Netlify. `SOURCE_VERSION.json` enregistre le dernier couple commit / déploiement de prévisualisation.
 
+## Sonique V2 — candidate de diffusion (30/11/2026)
+
+- Branche `claude/sonique-v2-diffusion` (base `bd38ae5`), commit applicatif `4820692`.
+- Prévisualisation non publiée : https://6b0cf4ac4619eb17c228d26b--ariafirstversion.netlify.app (déploiement `6b0cf4ac4619eb17c228d26b` ; `/version.json` = `4820692`, nom « Sonique »).
+- Retrait des mentions ARIA visibles, écran de chargement Nuit & cuivre, libellé du tempo libre ; nom centralisé dans `src/v0/brand.ts`. Liste exhaustive : `docs/diffusion/CANDIDATE-DIFFUSION.md`.
+- Recette : 55/55, 368/368, 346/346. Production toujours verrouillée sur le Sprint 02.
+
 ## Sonique V2 — finition esthétique (prévisualisation consolidée, 28/11/2026)
 
 - Branche `claude/sonique-v2-finitions`, créée depuis `c0164ff` (base technique `b419339`). Commit `bd38ae5`.

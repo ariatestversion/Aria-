@@ -1,5 +1,14 @@
 # Changelog — ARIA
 
+## [Sonique V2] — Candidate de diffusion (prévisualisation, 2026-11-30)
+
+Branche `claude/sonique-v2-diffusion`, base `bd38ae5`. Mission du Head of Product du 30/11.
+- **C-DIFF-1** : plus aucune mention « Aria » visible. Le nom vient de `BRAND_NAME` (« Sonique », provisoire) pour l’écran de chargement, le démarrage échoué, `/version.json`, l’écran de connexion et ses conditions.
+- **Écran de chargement Nuit & cuivre** : marine, logotype Fraunces 650, filet cuivre ; couleur de thème marine. Page d’erreur : consigne « /app/ » retirée.
+- **C-DIFF-2** : la phrase des prises comparables suit l’origine du tempo (« toutes en tempo libre », « même tempo de référence… », « même tempo au métronome… »).
+- Aucune modification fonctionnelle, de données ni de stockage. Tests : 55/55 ; parcours 368/368 et 346/346, dont 8 contrôles dédiés.
+- Prévisualisation non publiée : https://6b0cf4ac4619eb17c228d26b--ariafirstversion.netlify.app (commit `4820692`). Détail : `docs/diffusion/CANDIDATE-DIFFUSION.md`.
+
 ## [Sonique V2] — Finition esthétique (prévisualisation, 2026-11-28)
 
 Branche `claude/sonique-v2-finitions`, depuis la référence technique `b419339`. Mission validée par le Head of Product, ressources du Product Design.
