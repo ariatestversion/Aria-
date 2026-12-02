@@ -1497,6 +1497,60 @@ async function main() {
     await b15.close()
   }
 
+  // Lot correctif Application (GO HoP du 2/12/2026, formulations Legal) — écrans de connexion.
+  {
+    const TERMS = 'Tu peux utiliser l’application sans compte. Si tu choisis de créer un compte, tu te connectes avec ton adresse e-mail et ton mot de passe. Ce compte est créé uniquement dans ce navigateur, pour cette adresse du site. Aucun e-mail de confirmation n’est envoyé. Ton travail reste dans ce navigateur et ne se synchronise pas entre appareils. Si tu oublies ton mot de passe, il ne peut pas être récupéré ou réinitialisé à distance.'
+    const PRIVACY = [
+      'Tes données de profil, tes séances et tes enregistrements restent dans le navigateur de cet appareil, pour cette adresse du site. Si tu crées un compte local, ton adresse e-mail et une empreinte de ton mot de passe sont conservées dans ce même navigateur. L’application n’envoie pas ces données à un service d’authentification. Pour enregistrer une prise, elle demande l’accès au micro. Effacer les données du site dans ton navigateur peut supprimer ton compte local et ton travail enregistré. Il n’y a pas de synchronisation entre appareils.',
+      'Pour afficher les polices Manrope et Fraunces, ton navigateur se connecte à Google Fonts. Google reçoit notamment ton adresse IP lors de ces requêtes. Ton adresse e-mail, ton mot de passe et tes enregistrements ne sont pas transmis à Google Fonts par ces requêtes.',
+    ]
+    const HELP = 'Ton compte est stocké dans ce navigateur. Il n’existe pas de lien de réinitialisation ni d’assistance à distance pour récupérer ton mot de passe.'
+    for (const vp of [VIEWPORT, { width: 320, height: 568 }]) {
+      const tag = `${vp.width}×${vp.height}`
+      const b16 = await chromium.launch()
+      const p16 = await (await b16.newContext({ viewport: vp, locale: 'fr-FR' })).newPage()
+      const p16errors = []
+      p16.on('pageerror', (e) => p16errors.push(e.message))
+      await p16.goto(`${BASE}?reset`)
+      await p16.getByRole('button', { name: 'Se connecter' }).click()
+      await p16.getByRole('button', { name: 'Continuer sans compte' }).waitFor()
+      check(`Connexion (${tag}) : bouton Google indisponible masqué, sans séparateur « ou »`, (await p16.locator('.btn-auth-alt').count()) === 0 && (await p16.getByText('Continuer avec Google').count()) === 0 && (await p16.locator('.auth-or').count()) === 0)
+      check(`Connexion (${tag}) : e-mail, mot de passe et « Continuer sans compte » toujours présents`, (await p16.getByPlaceholder('E-mail').count()) === 1 && (await p16.locator('input[type=password]').count()) === 1 && (await p16.getByRole('button', { name: 'Continuer sans compte' }).isVisible()))
+      const readModal = async (name) => {
+        await p16.getByRole('button', { name }).first().click()
+        const modal = p16.locator('.auth-legal-overlay')
+        await modal.waitFor()
+        const paras = await modal.locator('p').allInnerTexts()
+        const back = modal.getByRole('button', { name: 'Retour' })
+        await back.scrollIntoViewIfNeeded()
+        const backVisible = await back.isVisible()
+        await back.click()
+        await modal.waitFor({ state: 'detached' })
+        return { paras, backVisible }
+      }
+      const terms = await readModal('Conditions d’utilisation')
+      check(`Connexion (${tag}) : conditions d’utilisation = texte validé par Legal`, terms.paras.length === 1 && terms.paras[0] === TERMS, terms.paras.join(' | ').slice(0, 120))
+      const priv = await readModal('Politique de confidentialité')
+      check(`Connexion (${tag}) : confidentialité = texte validé par Legal, deux paragraphes`, priv.paras.length === 2 && priv.paras[0] === PRIVACY[0] && priv.paras[1] === PRIVACY[1], priv.paras.join(' | ').slice(0, 120))
+      check(`Connexion (${tag}) : fenêtres lisibles et refermables (« Retour » atteignable)`, terms.backVisible && priv.backVisible)
+      await p16.getByRole('button', { name: 'Mot de passe oublié ?' }).click()
+      check(`Connexion (${tag}) : « Mot de passe oublié » affiche l’aide validée, une seule fois`, (await p16.getByText(HELP, { exact: true }).count()) === 1)
+      const resetUi = { email: await p16.locator('form.auth-gate-form input[type=email]').count(), send: await p16.getByRole('button', { name: 'Continuer', exact: true }).count(), errors: await p16.locator('.auth-banner-error').count(), back: await p16.getByRole('button', { name: 'Retour' }).count() }
+      check(`Connexion (${tag}) : mode local, aucun formulaire de réinitialisation ni lien annoncé ; « Retour » présent`, resetUi.email === 0 && resetUi.send === 0 && resetUi.errors === 0 && resetUi.back >= 1 && !/envoy/.test(await p16.locator('body').innerText()), JSON.stringify(resetUi))
+      await p16.getByRole('button', { name: 'Retour', exact: true }).last().click()
+      check(`Connexion (${tag}) : « Retour » ramène à la connexion`, (await p16.getByRole('button', { name: 'Mot de passe oublié ?' }).count()) === 1)
+      await p16.goto(`${BASE}?reset`)
+      await p16.getByRole('button', { name: 'Se connecter' }).click()
+      await p16.getByRole('button', { name: 'Continuer sans compte' }).click()
+      await p16.getByText('Envie de jouer ?').waitFor({ timeout: 5000 }).catch(() => undefined)
+      check(`Connexion (${tag}) : accès sans compte conservé`, (await p16.getByText('Envie de jouer ?').count()) === 1)
+      const old = await p16.evaluate(() => document.body.innerText)
+      check(`Connexion (${tag}) : anciens textes contradictoires absents`, !/tu te connectes d’abord|Mon compte, en haut|restent liés à ton compte/.test(old))
+      check(`Connexion (${tag}) : aucune erreur JavaScript`, p16errors.length === 0, p16errors.join(' | '))
+      await b16.close()
+    }
+  }
+
   const failed = results.filter((r) => !r.ok)
   console.log(`\n${results.length - failed.length}/${results.length} vérifications réussies`)
   process.exit(failed.length ? 1 : 0)

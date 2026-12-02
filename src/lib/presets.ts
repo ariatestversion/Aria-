@@ -179,9 +179,13 @@ const FR = {
   authTerms: 'Conditions d’utilisation',
   authPrivacy: 'Politique de confidentialité',
   authTermsBody:
-    `${BRAND_NAME} t’aide à travailler tes morceaux. Pour jouer, tu te connectes d’abord. Mon compte, en haut, garde tes partitions et tes prises.`,
+    'Tu peux utiliser l’application sans compte. Si tu choisis de créer un compte, tu te connectes avec ton adresse e-mail et ton mot de passe. Ce compte est créé uniquement dans ce navigateur, pour cette adresse du site. Aucun e-mail de confirmation n’est envoyé. Ton travail reste dans ce navigateur et ne se synchronise pas entre appareils. Si tu oublies ton mot de passe, il ne peut pas être récupéré ou réinitialisé à distance.',
+  // Deux paragraphes, séparés par une ligne vide (affichés comme deux paragraphes dans la fenêtre).
   authPrivacyBody:
-    'Prénom, nom, e-mail et prises restent liés à ton compte. Rien n’est partagé à des réseaux sociaux.',
+    'Tes données de profil, tes séances et tes enregistrements restent dans le navigateur de cet appareil, pour cette adresse du site. Si tu crées un compte local, ton adresse e-mail et une empreinte de ton mot de passe sont conservées dans ce même navigateur. L’application n’envoie pas ces données à un service d’authentification. Pour enregistrer une prise, elle demande l’accès au micro. Effacer les données du site dans ton navigateur peut supprimer ton compte local et ton travail enregistré. Il n’y a pas de synchronisation entre appareils.\n\nPour afficher les polices Manrope et Fraunces, ton navigateur se connecte à Google Fonts. Google reçoit notamment ton adresse IP lors de ces requêtes. Ton adresse e-mail, ton mot de passe et tes enregistrements ne sont pas transmis à Google Fonts par ces requêtes.',
+  // Aide « mot de passe oublié » en mode local (arbitrage juridique du 2/12/2026).
+  localResetHelp:
+    'Ton compte est stocké dans ce navigateur. Il n’existe pas de lien de réinitialisation ni d’assistance à distance pour récupérer ton mot de passe.',
   authRecent: 'Récent',
   changeEmail: 'Changer d’e-mail',
   headerSignIn: 'Se connecter',
@@ -527,6 +531,9 @@ export const EN: { [K in keyof typeof FR]: string } = {
     `${BRAND_NAME} helps you practice your pieces. To play, you sign in first. My account, at the top, keeps your scores and takes.`,
   authPrivacyBody:
     'First name, last name, email and takes stay tied to your account. Nothing is shared with social networks.',
+  // Non affiché (l’application est en français) ; présent pour le typage du jeu de textes.
+  localResetHelp:
+    'Your account is stored in this browser. There is no reset link or remote assistance to recover your password.',
   authRecent: 'Recent',
   changeEmail: 'Change email',
   headerSignIn: 'Sign in',

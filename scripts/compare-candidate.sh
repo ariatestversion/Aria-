@@ -1,13 +1,14 @@
 #!/usr/bin/env bash
 # Comparatif technique d’une candidate de diffusion avec la référence définitive (contre-recette QA-V2-DIFF-01, A1 et A4).
-# Usage : bash scripts/compare-candidate.sh <commit-candidat> [référence=bd38ae5]
+# Usage : [ALLOWED_RE='^(fichier1|fichier2)$'] bash scripts/compare-candidate.sh <commit-candidat> [référence=bd38ae5]
 # Lecture seule : construit les deux versions dans des copies de travail temporaires, ne modifie aucune branche.
 set -euo pipefail
 CAND="${1:?commit candidat requis}"; REF="${2:-bd38ae5}"
 ROOT="$(git rev-parse --show-toplevel)"; TMP="$(mktemp -d)"; trap 'git -C "$ROOT" worktree remove --force "$TMP/ref" 2>/dev/null; git -C "$ROOT" worktree remove --force "$TMP/cand" 2>/dev/null; rm -rf "$TMP"' EXIT
 
-# Fichiers autorisés (libellés C-DIFF-1 et C-DIFF-2, tests et outillage) ; la documentation est ignorée.
-ALLOWED='^(index\.html|vite\.config\.ts|scripts/write-version\.mjs|scripts/e2e-sprint04\.mjs|scripts/compare-candidate\.sh|src/ErrorBoundary\.tsx|src/lib/presets\.ts|src/v0/AriaApp\.tsx|src/v0/labels\.ts|src/v0/labels\.test\.ts)$'
+# Fichiers autorisés (par défaut : lot C-DIFF ; sinon variable ALLOWED_RE propre au lot) ; la documentation est ignorée.
+ALLOWED_DEFAULT='^(index\.html|vite\.config\.ts|scripts/write-version\.mjs|scripts/e2e-sprint04\.mjs|scripts/compare-candidate\.sh|src/ErrorBoundary\.tsx|src/lib/presets\.ts|src/v0/AriaApp\.tsx|src/v0/labels\.ts|src/v0/labels\.test\.ts)$'
+ALLOWED="${ALLOWED_RE:-$ALLOWED_DEFAULT}"
 FORBIDDEN='^src/v0/(takes|takes\.test|model|pedagogy|pedagogy\.test|store|media|metronome|auth)\.tsx?$|^src/lib/(recorder|storage)\.ts$'
 IGNORED='^(docs/|CHANGELOG\.md|SOURCE_VERSION\.json|README\.md|CLAUDE\.md)'
 

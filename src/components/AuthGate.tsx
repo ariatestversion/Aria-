@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { isPasswordStrong, passwordRules } from '../lib/passwordPolicy'
 import { t } from '../lib/presets'
-import { resendSignupEmail, signInWithGoogle } from '../lib/supabaseAuth'
+import { isSupabaseConfigured, resendSignupEmail, signInWithGoogle } from '../lib/supabaseAuth'
 import { BirthPicker } from '../play/BirthPicker'
 import {
   probeAuthMode,
@@ -230,6 +230,11 @@ export function AuthGate({
       setAuthError(copy.loginFailed)
       return
     }
+    // Mode local : aucune réinitialisation à distance n’existe ; on affiche l’aide validée (arbitrage juridique du 2/12).
+    if (cloudMode !== 'cloud') {
+      setAuthInfo(copy.localResetHelp)
+      return
+    }
     setBusy(true)
     try {
       const result = await resetPasswordV0(loginEmail.trim().toLowerCase(), cloudMode)
@@ -259,7 +264,9 @@ export function AuthGate({
         ? copy.signupLead
         : 'Mode local : ton compte est créé sur cet appareil, sans e-mail de confirmation. Tes morceaux et tes prises restent sur cet appareil.'
       : mode === 'reset'
-        ? copy.resetSent
+        ? cloudMode === 'cloud'
+          ? copy.resetSent
+          : copy.localResetHelp
         : copy.authGateLead
 
   const dotsStep = mode === 'signup' ? 3 : mode === 'reset' ? 4 : 2
@@ -280,7 +287,7 @@ export function AuthGate({
 
       <div className="auth-gate-core">
         <h1>{title}</h1>
-        {mode !== 'reset' || awaitingConfirm ? <p className="auth-gate-tagline">{lead}</p> : null}
+        {mode !== 'reset' || awaitingConfirm || cloudMode !== 'cloud' ? <p className="auth-gate-tagline">{lead}</p> : null}
 
         {authInfo ? <p className="auth-banner">{authInfo}</p> : null}
         {authError ? (
@@ -291,19 +298,24 @@ export function AuthGate({
 
         {mode === 'login' && !awaitingConfirm ? (
           <form className="auth-gate-form" autoComplete="off" onSubmit={(e) => void sendLogin(e)}>
-            <button
-              type="button"
-              className="btn-auth-alt"
-              disabled={busy}
-              onClick={() => void sendGoogle()}
-              style={{ width: '100%', justifyContent: 'center', marginBottom: '0.35rem' }}
-            >
-              <GoogleMark />
-              {copy.googleContinue}
-            </button>
-            <p className="auth-or" style={{ textAlign: 'center', margin: '0.35rem 0 0.75rem' }}>
-              {copy.authOr}
-            </p>
+            {/* D6 — la connexion Google n’existe qu’avec un service d’authentification configuré ; sinon le bouton est masqué. */}
+            {isSupabaseConfigured ? (
+              <>
+                <button
+                  type="button"
+                  className="btn-auth-alt"
+                  disabled={busy}
+                  onClick={() => void sendGoogle()}
+                  style={{ width: '100%', justifyContent: 'center', marginBottom: '0.35rem' }}
+                >
+                  <GoogleMark />
+                  {copy.googleContinue}
+                </button>
+                <p className="auth-or" style={{ textAlign: 'center', margin: '0.35rem 0 0.75rem' }}>
+                  {copy.authOr}
+                </p>
+              </>
+            ) : null}
             <label className="field">
               <span>{copy.emailLabel}</span>
               <input
@@ -468,18 +480,23 @@ export function AuthGate({
 
         {mode === 'reset' ? (
           <form className="auth-gate-form" autoComplete="off" onSubmit={(e) => void sendReset(e)}>
-            <label className="field">
-              <span>{copy.emailLabel}</span>
-              <input
-                type="email"
-                value={loginEmail}
-                onChange={(e) => setLoginEmail(e.target.value)}
-                required
-              />
-            </label>
-            <button type="submit" className="btn auth-continue" disabled={busy || !loginEmail.trim()}>
-              {busy ? copy.authBusy : copy.continue}
-            </button>
+            {/* Mode local : aucun lien de réinitialisation n’existe ; l’aide validée (ci-dessus) remplace le formulaire. */}
+            {cloudMode === 'cloud' ? (
+              <>
+                <label className="field">
+                  <span>{copy.emailLabel}</span>
+                  <input
+                    type="email"
+                    value={loginEmail}
+                    onChange={(e) => setLoginEmail(e.target.value)}
+                    required
+                  />
+                </label>
+                <button type="submit" className="btn auth-continue" disabled={busy || !loginEmail.trim()}>
+                  {busy ? copy.authBusy : copy.continue}
+                </button>
+              </>
+            ) : null}
             <button
               type="button"
               className="linkish"
@@ -549,7 +566,9 @@ export function AuthGate({
         <div className="auth-legal-overlay" role="dialog" aria-modal>
           <div className="auth-legal-card">
             <h2>{legal === 'terms' ? copy.authTerms : copy.authPrivacy}</h2>
-            <p>{legal === 'terms' ? copy.authTermsBody : copy.authPrivacyBody}</p>
+            {(legal === 'terms' ? copy.authTermsBody : copy.authPrivacyBody).split('\n\n').map((para, i) => (
+              <p key={i}>{para}</p>
+            ))}
             <button type="button" className="btn btn-primary" onClick={() => setLegal(null)}>
               {copy.accountBack}
             </button>
