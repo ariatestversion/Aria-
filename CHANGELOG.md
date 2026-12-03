@@ -1,5 +1,15 @@
 # Changelog — ARIA
 
+## [Sonique V2] — Lot correctif final (candidate 5ecb1b3, 2026-12-03) — en attente de contre-recette
+
+GO du Head of Product (étape 2.5) sur arbitrage CEO. Branche `claude/sonique-lot-correctif-final`, base `c44e113` (qui reste la référence jusqu’à réception).
+- **Polices** : Manrope (SIL OFL 1.1) servie par l’application, notice OFL complète dans les sources et publiée ; plus aucune requête Google Fonts pour Manrope. Fraunces (logotype) reste sur Google Fonts : son hébergement local dépasse le mandat CEO ; il est préparé et testé à part (branche `claude/sonique-lot-correctif-final-fraunces`, `9e3c050`), non intégré.
+- **R-8-02** : titre « Prises de la séance » lisible sur l’écran de séance (1,02:1 → 16,81:1).
+- **R-C44-1** : liens des écrans de connexion (1,72:1 → 16,81:1), en encre d’accent de la palette.
+- **Métronome** : consigne sur le mode silencieux de l’iPhone ; audio inchangé.
+- **Confidentialité** : paragraphe sur les polices aligné sur les flux vérifiés.
+- Tests : 55/55 ; parcours 402/402 (Nuit & cuivre) et 380/380 (DA A) sur l’artefact sauvegardé ; 13 contrôles dédiés, qui échouent tous sur c44e113. Aucun déploiement, aucun test sur appareil physique. Détail : `docs/diffusion/LOT-CORRECTIF-FINAL.md`.
+
 ## [Sonique V2] — Candidate de diffusion (prévisualisation, 2026-11-30) — référence interne gelée
 
 **Procès-verbal du Head of Product (30/11)** : dernier lot de finition web définitivement clos ; `4820692` gelée comme référence interne de Sonique V2 ; `bd38ae5` conservée dans l’historique.

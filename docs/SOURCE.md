@@ -24,6 +24,12 @@ Base du Sprint 04 : commit GitHub `23ea182` sur `main`. Il contient la source Cu
 
 `npm run build` génère `public/version.json` (commit, branche, date) : c’est la preuve de correspondance entre le commit GitHub et le déploiement Netlify. `SOURCE_VERSION.json` enregistre le dernier couple commit / déploiement de prévisualisation.
 
+## Sonique V2 — lot correctif final (candidate 5ecb1b3, 03/12/2026)
+
+- Branche `claude/sonique-lot-correctif-final`, base `c44e113` (référence maintenue jusqu’à réception ; déploiement privé Cloudflare `810c5ca3` inchangé). Commit applicatif `5ecb1b3`, documentation dans le commit suivant.
+- Option Fraunces locale, hors mandat CEO : branche `claude/sonique-lot-correctif-final-fraunces`, commit `9e3c050`, non intégrée.
+- Aucun déploiement (Netlify restreint, B01 ; Cloudflare sur GO distinct). Sauvegarde Drive et détail : `docs/diffusion/LOT-CORRECTIF-FINAL.md`.
+
 ## Sonique V2 — candidate de diffusion (30/11/2026) — référence interne gelée
 
 - **Procès-verbal du Head of Product (30/11)** : périmètre A1 et les dix fichiers ratifiés, C-DIFF-1 et C-DIFF-2 validés, formulations existantes maintenues, dernier lot de finition web définitivement clos sous réserve documentaire. **`4820692` est gelée comme nouvelle référence interne de Sonique V2.** `bd38ae5` reste dans l’historique des versions validées. Tag proposé : `v2.0.0` sur `4820692` (à créer dans GitHub).

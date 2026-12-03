@@ -81,3 +81,12 @@ Quatre JPEG (cuivre, guitare, piano, voix ; générés par ImageGen, statut « r
 - **Statut : proposés à validation interne.** Ils sont intégrés à une prévisualisation non publiée, sur autorisation du Head of Product du 28/11. **L’intégration définitive attend l’arbitrage de la fondatrice** : approbation des images et de leurs surfaces de diffusion.
 - Le dossier ne contient aucune licence commerciale indépendante. Avant toute utilisation commerciale ou publication : consigner le compte et le régime contractuel OpenAI applicables, contrôler marques et ressemblances, puis tracer la décision pour l’app, le web et les supports de diffusion.
 - Les images sont décoratives (`alt=""`) : titre et instrument sont toujours écrits. Repli si une image manque : fond marine (Bienvenue), décor de vagues (carte de reprise), vagues et pictogramme (vignettes).
+
+## Lot correctif final (03/12/2026) — polices hébergées avec l’application
+
+| Police | Source | Licence | Notice | Statut |
+| --- | --- | --- | --- | --- |
+| Manrope (variable, graisses 200–800, latin et latin étendu) | `@fontsource-variable/manrope` 5.3.0 (intégrité npm `sha512-6D5dgokH…LSsV6g==` vérifiée) ; fichiers dans `src/assets/fonts/manrope/` | SIL Open Font License 1.1 — © 2019 The Manrope Project Authors | `src/assets/fonts/manrope/OFL.txt`, publiée à `/fonts/manrope/OFL.txt` | **Hébergée localement** (candidate `5ecb1b3`) |
+| Fraunces (variable, taille optique et graisse, latin et latin étendu) | `@fontsource-variable/fraunces` 5.3.0 (intégrité `sha512-9BYGySn4…POOCKA==` vérifiée) | SIL Open Font License 1.1 — © 2020 The Fraunces Project Authors | `src/assets/fonts/fraunces/OFL.txt`, publiée à `/fonts/fraunces/OFL.txt` (option) | **Google Fonts dans la candidate** ; hébergement local préparé sur la branche `claude/sonique-lot-correctif-final-fraunces` (`9e3c050`), en attente de clarification du mandat |
+
+Les fichiers WOFF2 sont copiés sans modification (l’OFL autorise la redistribution avec la notice ; le nom réservé n’est pas modifié puisque la police ne l’est pas).
