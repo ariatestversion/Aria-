@@ -2019,6 +2019,11 @@ h2 {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+/* Lot correctif final (R-C44-1) : sur les écrans de connexion (fond blanc), le bleu ciel d’accent (#A8C9EB, 1,71:1)
+   est remplacé par l’encre d’accent de la palette (marine #101D35 en Nuit & cuivre). */
+html[data-v0='1'] .linkish {
+  color: var(--id-accent-ink);
+}
 
 .steps {
   list-style: none;

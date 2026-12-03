@@ -404,6 +404,9 @@ html[data-v0='1'] .v0-app.is-immersive {
   --id-on-primary: var(--imm-bg);
   --id-accent: var(--imm-accent);
   --id-accent-ink: var(--imm-accent-ink);
+  /* Lot correctif final (R-8-02) : titres de section en encre de séance. --section-color est résolu à la racine
+     avec l’encre claire du thème ; sans cette ligne, « Prises de la séance » restait sombre sur marine (1,02:1). */
+  --section-color: var(--imm-ink);
   --id-surface: var(--imm-surface);
   --id-surface-sunken: var(--imm-surface-2);
   --card-bg: var(--imm-surface);

@@ -1,6 +1,7 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { ErrorBoundary } from './ErrorBoundary'
+import './design/fonts.css'
 import './styles.css'
 import './design/tokens.css'
 import './design/components.css'

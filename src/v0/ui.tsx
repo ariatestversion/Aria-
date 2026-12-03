@@ -358,6 +358,9 @@ export function RecordPanel({
 
 /* —— Métronome —— */
 
+/** Sur iPhone, le son du métronome (Web Audio) peut être coupé par le mode silencieux ; les prises restent audibles. */
+export const SILENT_MODE_HINT = 'Sur iPhone, le mode silencieux peut couper le métronome : désactive-le si tu n’entends rien.'
+
 export function MetronomePanel({
   initialBpm,
   onState,
@@ -403,6 +406,10 @@ export function MetronomePanel({
           {m.running ? 'Arrêter' : 'Démarrer'}
         </button>
       </div>
+      {/* Lot correctif final : information seule, le fonctionnement audio est inchangé. */}
+      <p className="ds-hint" data-testid="metronome-silent-hint">
+        {SILENT_MODE_HINT}
+      </p>
       {m.error ? <p className="ds-hint">{m.error}</p> : null}
     </div>
   )

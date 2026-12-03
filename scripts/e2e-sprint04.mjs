@@ -354,6 +354,8 @@ async function main() {
   await page.waitForTimeout(1200)
   await shot(page, '05-seance-etape1')
   await contrastAudit(page, 'Séance marine')
+  // Lot correctif final — consigne « mode silencieux » affichée dans le métronome (information seule).
+  check('Lot final · Métronome : consigne sur le mode silencieux de l’iPhone affichée', (await page.getByTestId('metronome-silent-hint').innerText()) === 'Sur iPhone, le mode silencieux peut couper le métronome : désactive-le si tu n’entends rien.')
   await page.getByTestId('metronome').getByRole('button', { name: 'Arrêter' }).click()
   await layoutAudit(page, 'Séance')
   await brandAudit(page, 'Séance')
@@ -919,6 +921,12 @@ async function main() {
   await p5.getByTestId('drafts').getByRole('button', { name: /Blackbird/ }).click()
   await p5.getByTestId('step-card').waitFor()
   check('S7-06 · Après fermeture : étape, temps restant, note et prises retrouvés', (await p5.locator('.ds-timer-clock').innerText()).trim() === clock && /Étape 2 sur/.test(await p5.getByText(/^Étape \d+ sur \d+$/).first().innerText()) && (await p5.getByText('Prises de la séance (3)').isVisible()))
+  // Lot correctif final (R-8-02) — titre « Prises de la séance » lisible sur le fond de séance.
+  {
+    const t = await p5.evaluate(() => getComputedStyle([...document.querySelectorAll('.ds-section-title')].find((e) => /Prises de la séance/.test(e.textContent))).color)
+    check('Lot final · R-8-02 : titre « Prises de la séance » en encre claire de séance', t === 'rgb(255, 255, 255)', t)
+  }
+  await contrastAudit(p5, 'Séance marine avec prises (R-8-02)')
   await p5.getByRole('button', { name: 'Notes', exact: true }).click()
   check('S7-06 · Après fermeture : note retrouvée', (await p5.getByLabel('Notes personnelles').inputValue()) === 'Index qui accroche.')
 
@@ -1502,7 +1510,7 @@ async function main() {
     const TERMS = 'Tu peux utiliser l’application sans compte. Si tu choisis de créer un compte, tu te connectes avec ton adresse e-mail et ton mot de passe. Ce compte est créé uniquement dans ce navigateur, pour cette adresse du site. Aucun e-mail de confirmation n’est envoyé. Ton travail reste dans ce navigateur et ne se synchronise pas entre appareils. Si tu oublies ton mot de passe, il ne peut pas être récupéré ou réinitialisé à distance.'
     const PRIVACY = [
       'Tes données de profil, tes séances et tes enregistrements restent dans le navigateur de cet appareil, pour cette adresse du site. Si tu crées un compte local, ton adresse e-mail et une empreinte de ton mot de passe sont conservées dans ce même navigateur. L’application n’envoie pas ces données à un service d’authentification. Pour enregistrer une prise, elle demande l’accès au micro. Effacer les données du site dans ton navigateur peut supprimer ton compte local et ton travail enregistré. Il n’y a pas de synchronisation entre appareils.',
-      'Pour afficher les polices Manrope et Fraunces, ton navigateur se connecte à Google Fonts. Google reçoit notamment ton adresse IP lors de ces requêtes. Ton adresse e-mail, ton mot de passe et tes enregistrements ne sont pas transmis à Google Fonts par ces requêtes.',
+      'La police Manrope est fournie par l’application elle-même. Pour afficher la police Fraunces du logotype, ton navigateur se connecte à Google Fonts. Google reçoit notamment ton adresse IP lors de ces requêtes. Ton adresse e-mail, ton mot de passe et tes enregistrements ne sont pas transmis à Google Fonts par ces requêtes.',
     ]
     const HELP = 'Ton compte est stocké dans ce navigateur. Il n’existe pas de lien de réinitialisation ni d’assistance à distance pour récupérer ton mot de passe.'
     for (const vp of [VIEWPORT, { width: 320, height: 568 }]) {
@@ -1514,6 +1522,7 @@ async function main() {
       await p16.goto(`${BASE}?reset`)
       await p16.getByRole('button', { name: 'Se connecter' }).click()
       await p16.getByRole('button', { name: 'Continuer sans compte' }).waitFor()
+      await contrastAudit(p16, `Connexion (${tag}) · liens (R-C44-1)`)
       check(`Connexion (${tag}) : bouton Google indisponible masqué, sans séparateur « ou »`, (await p16.locator('.btn-auth-alt').count()) === 0 && (await p16.getByText('Continuer avec Google').count()) === 0 && (await p16.locator('.auth-or').count()) === 0)
       check(`Connexion (${tag}) : e-mail, mot de passe et « Continuer sans compte » toujours présents`, (await p16.getByPlaceholder('E-mail').count()) === 1 && (await p16.locator('input[type=password]').count()) === 1 && (await p16.getByRole('button', { name: 'Continuer sans compte' }).isVisible()))
       const readModal = async (name) => {
@@ -1535,6 +1544,7 @@ async function main() {
       check(`Connexion (${tag}) : fenêtres lisibles et refermables (« Retour » atteignable)`, terms.backVisible && priv.backVisible)
       await p16.getByRole('button', { name: 'Mot de passe oublié ?' }).click()
       check(`Connexion (${tag}) : « Mot de passe oublié » affiche l’aide validée, une seule fois`, (await p16.getByText(HELP, { exact: true }).count()) === 1)
+      await contrastAudit(p16, `Connexion (${tag}) · aide mot de passe oublié (R-C44-1)`)
       const resetUi = { email: await p16.locator('form.auth-gate-form input[type=email]').count(), send: await p16.getByRole('button', { name: 'Continuer', exact: true }).count(), errors: await p16.locator('.auth-banner-error').count(), back: await p16.getByRole('button', { name: 'Retour' }).count() }
       check(`Connexion (${tag}) : mode local, aucun formulaire de réinitialisation ni lien annoncé ; « Retour » présent`, resetUi.email === 0 && resetUi.send === 0 && resetUi.errors === 0 && resetUi.back >= 1 && !/envoy/.test(await p16.locator('body').innerText()), JSON.stringify(resetUi))
       await p16.getByRole('button', { name: 'Retour', exact: true }).last().click()
@@ -1549,6 +1559,35 @@ async function main() {
       check(`Connexion (${tag}) : aucune erreur JavaScript`, p16errors.length === 0, p16errors.join(' | '))
       await b16.close()
     }
+  }
+
+  // Lot correctif final — polices : Manrope servie par l’application, aucune requête externe hors liste autorisée.
+  {
+    const b17 = await chromium.launch()
+    const p17 = await (await b17.newContext({ viewport: VIEWPORT, locale: 'fr-FR' })).newPage()
+    const ext = []
+    const fontFiles = []
+    p17.on('request', (r) => {
+      const u = new URL(r.url())
+      if (u.origin !== new URL(BASE).origin && /^https?:$/.test(u.protocol)) ext.push(u.hostname + u.pathname + u.search)
+      if (/\.woff2$/.test(u.pathname)) fontFiles.push(u.origin === new URL(BASE).origin ? 'local:' + u.pathname.split('/').pop() : 'externe:' + u.hostname)
+    })
+    await p17.goto(`${BASE}?reset`, { waitUntil: 'networkidle' })
+    await p17.getByRole('button', { name: 'Se connecter' }).click()
+    await p17.getByRole('button', { name: 'Continuer sans compte' }).click()
+    await p17.getByText('Envie de jouer ?').waitFor({ timeout: 5000 }).catch(() => undefined)
+    await p17.waitForTimeout(800)
+    const fonts = await p17.evaluate(() => [...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family.replace(/["']/g, '')))
+    const google = ext.filter((u) => /fonts\.(googleapis|gstatic)\.com/.test(u))
+    const others = ext.filter((u) => !/fonts\.(googleapis|gstatic)\.com/.test(u))
+    check('Lot final · Manrope chargée depuis l’application (fichiers WOFF2 locaux)', fonts.includes('Manrope') && fontFiles.some((f) => /^local:manrope-latin-wght-normal/.test(f)), fontFiles.join(' | '))
+    check('Lot final · aucune requête Google Fonts pour Manrope', !google.some((u) => /Manrope/i.test(u)), google.join(' | '))
+    check('Lot final · Google Fonts limité à la feuille Fraunces et à ses fichiers (mandat Manrope seul)', google.every((u) => /^fonts\.googleapis\.com\/css2\?family=Fraunces:/.test(u) || /^fonts\.gstatic\.com\/s\/fraunces\//.test(u)), google.join(' | '))
+    check('Lot final · aucune autre requête externe', others.length === 0, others.join(' | '))
+    const ofl = await p17.request.get(`${BASE}fonts/manrope/OFL.txt`)
+    const oflText = await ofl.text()
+    check('Lot final · notice OFL complète de Manrope publiée avec l’application', ofl.status() === 200 && /SIL OPEN FONT LICENSE Version 1\.1/.test(oflText) && /Copyright 2019 The Manrope Project Authors/.test(oflText) && /This license becomes null and void/.test(oflText) && /OTHER DEALINGS IN THE FONT SOFTWARE\.\s*$/.test(oflText), String(ofl.status()))
+    await b17.close()
   }
 
   const failed = results.filter((r) => !r.ok)
