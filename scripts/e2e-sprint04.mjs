@@ -1510,7 +1510,7 @@ async function main() {
     const TERMS = 'Tu peux utiliser l’application sans compte. Si tu choisis de créer un compte, tu te connectes avec ton adresse e-mail et ton mot de passe. Ce compte est créé uniquement dans ce navigateur, pour cette adresse du site. Aucun e-mail de confirmation n’est envoyé. Ton travail reste dans ce navigateur et ne se synchronise pas entre appareils. Si tu oublies ton mot de passe, il ne peut pas être récupéré ou réinitialisé à distance.'
     const PRIVACY = [
       'Tes données de profil, tes séances et tes enregistrements restent dans le navigateur de cet appareil, pour cette adresse du site. Si tu crées un compte local, ton adresse e-mail et une empreinte de ton mot de passe sont conservées dans ce même navigateur. L’application n’envoie pas ces données à un service d’authentification. Pour enregistrer une prise, elle demande l’accès au micro. Effacer les données du site dans ton navigateur peut supprimer ton compte local et ton travail enregistré. Il n’y a pas de synchronisation entre appareils.',
-      'La police Manrope est fournie par l’application elle-même. Pour afficher la police Fraunces du logotype, ton navigateur se connecte à Google Fonts. Google reçoit notamment ton adresse IP lors de ces requêtes. Ton adresse e-mail, ton mot de passe et tes enregistrements ne sont pas transmis à Google Fonts par ces requêtes.',
+      'Les polices Manrope et Fraunces sont fournies par l’application elle-même : leur affichage ne fait appel à aucun service tiers.',
     ]
     const HELP = 'Ton compte est stocké dans ce navigateur. Il n’existe pas de lien de réinitialisation ni d’assistance à distance pour récupérer ton mot de passe.'
     for (const vp of [VIEWPORT, { width: 320, height: 568 }]) {
@@ -1582,11 +1582,17 @@ async function main() {
     const others = ext.filter((u) => !/fonts\.(googleapis|gstatic)\.com/.test(u))
     check('Lot final · Manrope chargée depuis l’application (fichiers WOFF2 locaux)', fonts.includes('Manrope') && fontFiles.some((f) => /^local:manrope-latin-wght-normal/.test(f)), fontFiles.join(' | '))
     check('Lot final · aucune requête Google Fonts pour Manrope', !google.some((u) => /Manrope/i.test(u)), google.join(' | '))
-    check('Lot final · Google Fonts limité à la feuille Fraunces et à ses fichiers (mandat Manrope seul)', google.every((u) => /^fonts\.googleapis\.com\/css2\?family=Fraunces:/.test(u) || /^fonts\.gstatic\.com\/s\/fraunces\//.test(u)), google.join(' | '))
+    check('Lot final · Fraunces chargée depuis l’application (fichiers WOFF2 locaux)', fonts.includes('Fraunces') && fontFiles.some((f) => /^local:fraunces-latin-opsz-normal/.test(f)), fontFiles.join(' | '))
+    check('Lot final · aucune requête Google Fonts', google.length === 0, google.join(' | '))
     check('Lot final · aucune autre requête externe', others.length === 0, others.join(' | '))
     const ofl = await p17.request.get(`${BASE}fonts/manrope/OFL.txt`)
     const oflText = await ofl.text()
     check('Lot final · notice OFL complète de Manrope publiée avec l’application', ofl.status() === 200 && /SIL OPEN FONT LICENSE Version 1\.1/.test(oflText) && /Copyright 2019 The Manrope Project Authors/.test(oflText) && /This license becomes null and void/.test(oflText) && /OTHER DEALINGS IN THE FONT SOFTWARE\.\s*$/.test(oflText), String(ofl.status()))
+    const ofl2 = await p17.request.get(`${BASE}fonts/fraunces/OFL.txt`)
+    const ofl2Text = await ofl2.text()
+    check('Lot final · notice OFL complète de Fraunces publiée avec l’application', ofl2.status() === 200 && /SIL OPEN FONT LICENSE Version 1\.1/.test(ofl2Text) && /Copyright 2020 The Fraunces Project Authors/.test(ofl2Text) && /OTHER DEALINGS IN THE FONT SOFTWARE\.\s*$/.test(ofl2Text), String(ofl2.status()))
+    const preconnect = await p17.evaluate(() => [...document.querySelectorAll('link[rel=preconnect], link[rel=dns-prefetch], link[href*="fonts.g"]')].map((l) => l.href))
+    check('Lot final · aucune préconnexion externe dans la page', preconnect.length === 0, preconnect.join(' | '))
     await b17.close()
   }
 
