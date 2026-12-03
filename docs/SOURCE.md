@@ -24,7 +24,13 @@ Base du Sprint 04 : commit GitHub `23ea182` sur `main`. Il contient la source Cu
 
 `npm run build` génère `public/version.json` (commit, branche, date) : c’est la preuve de correspondance entre le commit GitHub et le déploiement Netlify. `SOURCE_VERSION.json` enregistre le dernier couple commit / déploiement de prévisualisation.
 
-## Sonique V2 — lot correctif final (candidate 5ecb1b3, 03/12/2026)
+## Sonique V2 — lot correctif final, livraison consolidée (candidate 9e3c050, 03/12/2026)
+
+- Candidate corrective consolidée : commit applicatif `9e3c050`, branche `claude/sonique-lot-correctif-final-fraunces`. Elle contient `5ecb1b3` et l’hébergement local de Fraunces, autorisé par le CEO.
+- `/version.json` de l’artefact livré : `9e3c050`, branche `claude/sonique-lot-correctif-final-fraunces`.
+- Aucune requête Google Fonts. Aucun déploiement. `c44e113` reste la référence jusqu’à réception formelle. Détail : `docs/diffusion/LOT-CORRECTIF-FINAL.md`.
+
+## Sonique V2 — lot correctif final (candidate 5ecb1b3, 03/12/2026), remplacée par 9e3c050
 
 - Branche `claude/sonique-lot-correctif-final`, base `c44e113` (référence maintenue jusqu’à réception ; déploiement privé Cloudflare `810c5ca3` inchangé). Commit applicatif `5ecb1b3`, documentation dans le commit suivant.
 - Option Fraunces locale, hors mandat CEO : branche `claude/sonique-lot-correctif-final-fraunces`, commit `9e3c050`, non intégrée.

@@ -45,7 +45,7 @@ L’application V0.4 n’affiche plus aucune image matricielle. Le parcours e2e 
 | Élément | Statut |
 | --- | --- |
 | `public/favicon.svg` | Logo du projet ARIA (fichier interne) |
-| Polices Manrope et Fraunces (Google Fonts) | SIL Open Font License 1.1, usage autorisé |
+| Polices Manrope et Fraunces | SIL Open Font License 1.1, usage autorisé ; hébergées avec l’application depuis le lot correctif final (03/12/2026, voir plus bas) |
 | `public/presets/ode-to-joy.svg`, `ode-to-joy-beginner-placeholder.svg`, `ode-to-joy.KEEP.txt` | **Retirés au Sprint 06 (24/11/2026).** Provenance non établie (arrangement de l’« Hymne à la joie » sans auteur noté), jamais utilisés par l’application active. Le dossier `public/presets/` n’est plus publié. Les anciennes adresses renvoient la page de l’application (règle de redirection), sans servir le fichier. |
 | Démos « Nocturne / Clair de lune / Gymnopédie » (mode découverte) | Titres et compositeurs uniquement (œuvres du domaine public), sans média associé |
 
@@ -86,7 +86,7 @@ Quatre JPEG (cuivre, guitare, piano, voix ; générés par ImageGen, statut « r
 
 | Police | Source | Licence | Notice | Statut |
 | --- | --- | --- | --- | --- |
-| Manrope (variable, graisses 200–800, latin et latin étendu) | `@fontsource-variable/manrope` 5.3.0 (intégrité npm `sha512-6D5dgokH…LSsV6g==` vérifiée) ; fichiers dans `src/assets/fonts/manrope/` | SIL Open Font License 1.1 — © 2019 The Manrope Project Authors | `src/assets/fonts/manrope/OFL.txt`, publiée à `/fonts/manrope/OFL.txt` | **Hébergée localement** (candidate `5ecb1b3`) |
-| Fraunces (variable, taille optique et graisse, latin et latin étendu) | `@fontsource-variable/fraunces` 5.3.0 (intégrité `sha512-9BYGySn4…POOCKA==` vérifiée) | SIL Open Font License 1.1 — © 2020 The Fraunces Project Authors | `src/assets/fonts/fraunces/OFL.txt`, publiée à `/fonts/fraunces/OFL.txt` (option) | **Google Fonts dans la candidate** ; hébergement local préparé sur la branche `claude/sonique-lot-correctif-final-fraunces` (`9e3c050`), en attente de clarification du mandat |
+| Manrope (variable, graisses 200–800, latin et latin étendu) | `@fontsource-variable/manrope` 5.3.0 (intégrité npm `sha512-6D5dgokH…LSsV6g==` vérifiée) ; fichiers dans `src/assets/fonts/manrope/` | SIL Open Font License 1.1 — © 2019 The Manrope Project Authors | `src/assets/fonts/manrope/OFL.txt`, publiée à `/fonts/manrope/OFL.txt` | **Hébergée localement** (candidates `5ecb1b3` et `9e3c050`) |
+| Fraunces (variable, taille optique et graisse, latin et latin étendu) | `@fontsource-variable/fraunces` 5.3.0 (intégrité `sha512-9BYGySn4…POOCKA==` vérifiée) ; fichiers dans `src/assets/fonts/fraunces/` | SIL Open Font License 1.1 — © 2020 The Fraunces Project Authors | `src/assets/fonts/fraunces/OFL.txt`, publiée à `/fonts/fraunces/OFL.txt` | **Hébergée localement** (candidate consolidée `9e3c050`, autorisation CEO du 03/12) ; Google Fonts n’est plus appelé |
 
 Les fichiers WOFF2 sont copiés sans modification (l’OFL autorise la redistribution avec la notice ; le nom réservé n’est pas modifié puisque la police ne l’est pas).

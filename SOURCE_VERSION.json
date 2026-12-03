@@ -28,6 +28,17 @@
     "optionFraunces": "9e3c050 (branche claude/sonique-lot-correctif-final-fraunces, non intégrée, mandat à clarifier)",
     "deploiement": "aucun (contre-recette sur l’artefact sauvegardé dans Drive)",
     "verification": "Unitaires 55/55 ; e2e 402/402 (Nuit & cuivre) et 380/380 (DA A) sur l’artefact sauvegardé ; 13 contrôles dédiés échouent sur c44e113 (389/402). Micro simulé, aucun test sur appareil physique.",
-    "status": "Candidate corrective en attente de contre-recette QA et de réception formelle ; c44e113 reste la référence."
+    "status": "Remplacée par la candidate consolidée 9e3c050 (livraison définitive du 03/12/2026)."
+  },
+  "candidateLotCorrectifFinalConsolidee": {
+    "commit": "9e3c050e5ef115eb9430a397c5d1967693b87f32",
+    "short": "9e3c050",
+    "branch": "claude/sonique-lot-correctif-final-fraunces",
+    "base": "c44e113 (référence interne maintenue, déploiement privé Cloudflare 810c5ca3 sur sq-beta-2026)",
+    "contenu": "5ecb1b3 (Manrope locale, R-8-02, R-C44-1, consigne métronome) + Fraunces locale et confidentialité (autorisation CEO du 03/12/2026)",
+    "artefact": "sonique-9e3c050-cloudflare.zip sha256 b6813a2d6f002e2e5342d717c5d1db6ad3a779285e6a41d7e3b308f0b3647052 (18 fichiers)",
+    "deploiement": "aucun (contre-recette sur l’artefact sauvegardé dans Drive)",
+    "verification": "Unitaires 55/55 ; e2e 405/405 (Nuit & cuivre, réutilisés, artefact identique hors version.json) et 383/383 (DA A) ; journal réseau intégral : 0 requête Google Fonts, 0 requête externe. Micro simulé, aucun test sur appareil physique.",
+    "status": "Candidate corrective consolidée en attente de contre-recette QA et de réception formelle ; c44e113 reste la référence."
   }
 }

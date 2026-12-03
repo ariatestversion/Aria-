@@ -1,6 +1,14 @@
 # Changelog — ARIA
 
-## [Sonique V2] — Lot correctif final (candidate 5ecb1b3, 2026-12-03) — en attente de contre-recette
+## [Sonique V2] — Lot correctif final, livraison consolidée définitive (candidate 9e3c050, 2026-12-03) — en attente de contre-recette
+
+Le CEO autorise l’hébergement local complémentaire de Fraunces et la consolidation de `9e3c050` (branche `claude/sonique-lot-correctif-final-fraunces`). `c44e113` reste la référence jusqu’à réception.
+- **Polices** : Manrope et Fraunces (SIL OFL 1.1) servies par l’application ; les deux notices complètes sont dans les sources et publiées. Le lien Google Fonts et les préconnexions sont retirés : 0 requête Google Fonts et 0 requête externe sur le journal réseau intégral de la recette.
+- **Confidentialité** : « Les polices Manrope et Fraunces sont fournies par l’application elle-même : leur affichage ne fait appel à aucun service tiers. »
+- R-8-02, R-C44-1 et la consigne du métronome sont identiques à `5ecb1b3`.
+- Tests : 405/405 (Nuit & cuivre, réutilisés ; artefact identique hors `version.json`) et 383/383 (DA A). Le comparatif avec `c44e113` est conforme. Aucun déploiement, aucun test sur appareil physique.
+
+## [Sonique V2] — Lot correctif final (candidate 5ecb1b3, 2026-12-03) — remplacée par 9e3c050
 
 GO du Head of Product (étape 2.5) sur arbitrage CEO. Branche `claude/sonique-lot-correctif-final`, base `c44e113` (qui reste la référence jusqu’à réception).
 - **Polices** : Manrope (SIL OFL 1.1) servie par l’application, notice OFL complète dans les sources et publiée ; plus aucune requête Google Fonts pour Manrope. Fraunces (logotype) reste sur Google Fonts : son hébergement local dépasse le mandat CEO ; il est préparé et testé à part (branche `claude/sonique-lot-correctif-final-fraunces`, `9e3c050`), non intégré.
