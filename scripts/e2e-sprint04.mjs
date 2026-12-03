@@ -355,7 +355,7 @@ async function main() {
   await shot(page, '05-seance-etape1')
   await contrastAudit(page, 'Séance marine')
   // Lot correctif final — consigne « mode silencieux » affichée dans le métronome (information seule).
-  check('Lot final · Métronome : consigne sur le mode silencieux de l’iPhone affichée', (await page.getByTestId('metronome-silent-hint').innerText()) === 'Sur iPhone, le mode silencieux peut couper le métronome : désactive-le si tu n’entends rien.')
+  check('Lot final · Métronome : consigne sur le mode silencieux de l’iPhone affichée', (await page.getByTestId('metronome-silent-hint').count()) === 1 && (await page.getByTestId('metronome-silent-hint').innerText()) === 'Sur iPhone, le mode silencieux peut couper le métronome : désactive-le si tu n’entends rien.')
   await page.getByTestId('metronome').getByRole('button', { name: 'Arrêter' }).click()
   await layoutAudit(page, 'Séance')
   await brandAudit(page, 'Séance')
