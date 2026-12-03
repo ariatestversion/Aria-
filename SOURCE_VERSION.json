@@ -19,5 +19,15 @@
     "V2technique": "b419339 (candidate n° 4)",
     "V2finitionEsthetique": "bd38ae5 (réception définitive interne du 28/11, conservée)",
     "V2referenceInterne": "4820692 (candidate de diffusion, gelée le 30/11) — tag proposé v2.0.0"
+  },
+  "candidateLotCorrectifFinal": {
+    "commit": "5ecb1b3a078bf045d769b76792bda67d7ef8db31",
+    "short": "5ecb1b3",
+    "branch": "claude/sonique-lot-correctif-final",
+    "base": "c44e113 (référence interne maintenue, déploiement privé Cloudflare 810c5ca3 sur sq-beta-2026)",
+    "optionFraunces": "9e3c050 (branche claude/sonique-lot-correctif-final-fraunces, non intégrée, mandat à clarifier)",
+    "deploiement": "aucun (contre-recette sur l’artefact sauvegardé dans Drive)",
+    "verification": "Unitaires 55/55 ; e2e 402/402 (Nuit & cuivre) et 380/380 (DA A) sur l’artefact sauvegardé ; 13 contrôles dédiés échouent sur c44e113 (389/402). Micro simulé, aucun test sur appareil physique.",
+    "status": "Candidate corrective en attente de contre-recette QA et de réception formelle ; c44e113 reste la référence."
   }
 }
