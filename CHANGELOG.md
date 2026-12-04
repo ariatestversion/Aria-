@@ -1,5 +1,12 @@
 # Changelog — ARIA
 
+## [Sonique Web] — Dernier lot de finition : icônes (candidate 9f5ea02, 2026-12-04) — en attente de réception
+
+GO du Head of Product (autorisation CEO, avis Legal sur l’usage privé du symbole). Branche `claude/sonique-finition-icones`, base `9e3c050` (préservée jusqu’à réception).
+- `public/favicon.svg` : l’onde seule du master graphique (tracé et cuivre inchangés, cadre resserré pour la lisibilité à 16 px).
+- `public/apple-touch-icon.png` : master complet en 180 × 180, PNG opaque ; `index.html` : seule la référence Apple Touch est actualisée.
+- Tests : 55/55, 405/405 (Nuit & cuivre), 383/383 (DA A), contrôles des icônes 16/16. Bienvenue identique au pixel près à `9e3c050`. Aucun déploiement, aucun test sur appareil physique. Détail : `docs/diffusion/LOT-FINITION-ICONES.md`.
+
 ## [Sonique V2] — Lot correctif final, livraison consolidée définitive (candidate 9e3c050, 2026-12-03) — en attente de contre-recette
 
 Le CEO autorise l’hébergement local complémentaire de Fraunces et la consolidation de `9e3c050` (branche `claude/sonique-lot-correctif-final-fraunces`). `c44e113` reste la référence jusqu’à réception.

@@ -40,5 +40,15 @@
     "deploiement": "aucun (contre-recette sur l’artefact sauvegardé dans Drive)",
     "verification": "Unitaires 55/55 ; e2e 405/405 (Nuit & cuivre, réutilisés, artefact identique hors version.json) et 383/383 (DA A) ; journal réseau intégral : 0 requête Google Fonts, 0 requête externe. Micro simulé, aucun test sur appareil physique.",
     "status": "Candidate corrective consolidée en attente de contre-recette QA et de réception formelle ; c44e113 reste la référence."
+  },
+  "candidateFinitionIcones": {
+    "commit": "9f5ea02ee525c7df6b56a282461f57f398125264",
+    "short": "9f5ea02",
+    "branch": "claude/sonique-finition-icones",
+    "base": "9e3c050 (référence interne, préservée jusqu’à réception de la remplaçante)",
+    "contenu": "favicon.svg = onde seule du master avatar-vibration-source.svg ; apple-touch-icon.png 180 × 180 ; index.html : référence Apple Touch",
+    "deploiement": "aucun",
+    "verification": "Unitaires 55/55 ; e2e 405/405 (Nuit & cuivre) et 383/383 (DA A) ; contrôles icônes 16/16 ; Bienvenue identique à 9e3c050 (0 pixel). Chromium, aucun test sur appareil physique.",
+    "status": "Candidate en attente de réception ; décision esthétique réservée à la fondatrice."
   }
 }

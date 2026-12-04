@@ -24,6 +24,11 @@ Base du Sprint 04 : commit GitHub `23ea182` sur `main`. Il contient la source Cu
 
 `npm run build` génère `public/version.json` (commit, branche, date) : c’est la preuve de correspondance entre le commit GitHub et le déploiement Netlify. `SOURCE_VERSION.json` enregistre le dernier couple commit / déploiement de prévisualisation.
 
+## Sonique Web — dernier lot de finition : icônes (candidate 9f5ea02, 04/12/2026)
+
+- Branche `claude/sonique-finition-icones`, base `9e3c050`, qui est préservée jusqu’à réception. Commit applicatif `9f5ea02` : `public/favicon.svg`, `public/apple-touch-icon.png`, une ligne de `index.html`.
+- Aucun déploiement. Détail : `docs/diffusion/LOT-FINITION-ICONES.md`.
+
 ## Sonique V2 — lot correctif final, livraison consolidée (candidate 9e3c050, 03/12/2026)
 
 - Candidate corrective consolidée : commit applicatif `9e3c050`, branche `claude/sonique-lot-correctif-final-fraunces`. Elle contient `5ecb1b3` et l’hébergement local de Fraunces, autorisé par le CEO.

@@ -44,7 +44,7 @@ L’application V0.4 n’affiche plus aucune image matricielle. Le parcours e2e 
 
 | Élément | Statut |
 | --- | --- |
-| `public/favicon.svg` | Logo du projet ARIA (fichier interne) |
+| `public/favicon.svg` | Logo du projet ARIA (fichier interne) ; remplacé le 04/12/2026 par le symbole Sonique (voir plus bas) |
 | Polices Manrope et Fraunces | SIL Open Font License 1.1, usage autorisé ; hébergées avec l’application depuis le lot correctif final (03/12/2026, voir plus bas) |
 | `public/presets/ode-to-joy.svg`, `ode-to-joy-beginner-placeholder.svg`, `ode-to-joy.KEEP.txt` | **Retirés au Sprint 06 (24/11/2026).** Provenance non établie (arrangement de l’« Hymne à la joie » sans auteur noté), jamais utilisés par l’application active. Le dossier `public/presets/` n’est plus publié. Les anciennes adresses renvoient la page de l’application (règle de redirection), sans servir le fichier. |
 | Démos « Nocturne / Clair de lune / Gymnopédie » (mode découverte) | Titres et compositeurs uniquement (œuvres du domaine public), sans média associé |
@@ -90,3 +90,10 @@ Quatre JPEG (cuivre, guitare, piano, voix ; générés par ImageGen, statut « r
 | Fraunces (variable, taille optique et graisse, latin et latin étendu) | `@fontsource-variable/fraunces` 5.3.0 (intégrité `sha512-9BYGySn4…POOCKA==` vérifiée) ; fichiers dans `src/assets/fonts/fraunces/` | SIL Open Font License 1.1 — © 2020 The Fraunces Project Authors | `src/assets/fonts/fraunces/OFL.txt`, publiée à `/fonts/fraunces/OFL.txt` | **Hébergée localement** (candidate consolidée `9e3c050`, autorisation CEO du 03/12) ; Google Fonts n’est plus appelé |
 
 Les fichiers WOFF2 sont copiés sans modification (l’OFL autorise la redistribution avec la notice ; le nom réservé n’est pas modifié puisque la police ne l’est pas).
+
+## Dernier lot de finition (04/12/2026) — icônes
+
+| Fichier | Source | Droits | Statut |
+| --- | --- | --- | --- |
+| `public/favicon.svg` | Onde extraite du master `avatar-vibration-source.svg` (Drive de la fondatrice, SHA-256 `30eb73b4…1eec`) ; tracé et couleur inchangés | Symbole fourni par la fondatrice ; utilisation privée couverte par l’avis Legal du lot. Réserves Legal maintenues pour tout usage externe | Candidate `9f5ea02` |
+| `public/apple-touch-icon.png` | Master complet rastérisé en 180 × 180 par Chromium | Idem | Candidate `9f5ea02` |
